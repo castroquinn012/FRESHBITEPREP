@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FreshBite Prep</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Open+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="sidebar">
+
+<div class="logo-container">
+<img src="images/logo.png" class="logo">
+<h2>FreshBite</h2>
+</div>
+
+<ul>
+<li><button onclick="showSection('plans')">Diet Type</button></li>
+<li><button onclick="showSection('meals')">Weekly Meals</button></li>
+<li><button onclick="showSection('billing')">Delivery</button></li>
+<li><button onclick="toggleLogin()">Login</button></li>
+</ul>
+
+</div>
+
+
+<div class="main-content">
+
+<div class="header">
+<h1>Healthy Meal Dashboard</h1>
+<img src="images/profile.png" class="profile">
+</div>
+
+
+<div id="meals" class="section">
+
+<h2>Choose Weekly Meals</h2>
+
+<div class="dashboard-layout">
+
+<div class="meal-area">
+
+<div class="meal-grid">
+
+<div class="meal-card" onclick="viewNutrients('Grilled Chicken Bowl')">
+<img src="images/meal1.jpg">
+<h3>Grilled Chicken Bowl</h3>
+<p class="meal-info">450 cal • ₱330</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Vegan Salad')">
+<img src="images/meal2.jpg">
+<h3>Vegan Salad</h3>
+<p class="meal-info">200 cal • ₱250</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Teriyaki Salmon Bowl')">
+<img src="images/meal3.jpg">
+<h3>Teriyaki Salmon Bowl</h3>
+<p class="meal-info">490 cal • ₱499</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Chinese Beef and Broccoli')">
+<img src="images/meal4.jpg">
+<h3>Chinese Beef and Broccoli</h3>
+<p class="meal-info">450 cal • ₱355</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Avocado Toast')">
+<img src="images/meal5.jpg">
+<h3>Avocado Toast</h3>
+<p class="meal-info">220 cal • ₱250</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Chicken Caesar Pasta Salad')">
+<img src="images/meal6.jpg">
+<h3>Chicken Caesar Pasta Salad</h3>
+<p class="meal-info">320 cal • ₱290</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Smoothie Bowl')">
+<img src="images/meal7.jpg">
+<h3>Smoothie Bowl</h3>
+<p class="meal-info">300 cal • ₱190</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+<div class="meal-card" onclick="viewNutrients('Vietnamese Summer Rolls')">
+<img src="images/meal8.jpg">
+<h3>Vietnamese Summer Rolls</h3>
+<p class="meal-info">450 cal • ₱395</p>
+<button class="select-btn" onclick="selectMeal(event)">Select Meal</button>
+</div>
+
+</div>
+</div>
+
+
+<div id="nutrient-info" class="nutrient-panel">
+<h3>Selected Meal</h3>
+<p>Click a meal to view nutrients.</p>
+</div>
+
+</div>
+</div>
+
+
+<div id="plans" class="section active-section">
+
+<h2>Select Diet Type</h2>
+
+<div class="plan-grid">
+
+<div class="plan-card">
+<img src="images/protein.jpg">
+<h3>High Protein</h3>
+<p>Perfect for muscle building and active lifestyles.</p>
+<button onclick="selectPlan('High Protein')">Choose Plan</button>
+</div>
+
+<div class="plan-card">
+<img src="images/vegan.jpg">
+<h3>Vegan</h3>
+<p>Plant-based meals rich in nutrients and fiber.</p>
+<button onclick="selectPlan('Vegan')">Choose Plan</button>
+</div>
+
+<div class="plan-card">
+<img src="images/wrap.jpg">
+<h3>Low Carb</h3>
+<p>Reduced carbohydrates for weight management.</p>
+<button onclick="selectPlan('Low Carb')">Choose Plan</button>
+</div>
+
+<div class="plan-card">
+<img src="images/balanced.jpg">
+<h3>Balanced</h3>
+<p>A mix of protein, carbs, and healthy fats.</p>
+<button onclick="selectPlan('Balanced')">Choose Plan</button>
+</div>
+
+</div>
+
+<div id="plan-confirmation" class="plan-confirm"></div>
+
+</div><div id="loginDrawer" class="login-drawer">
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="loginUser()">Login</button>
+
+</div>
+
+
+<div id="billing" class="section">
+
+<h2>Enter Delivery Details</h2>
+
+<div class="billing-layout">
+
+<div class="billing-image">
+<img src="images/billing.jpg">
+</div>
+
+<div class="billing-form">
+
+<input type="text" id="fullname" placeholder="Full Name">
+<input type="text" id="address" placeholder="Delivery Address">
+<input type="date" id="deliveryDate">
+
+<select id="paymentMethod">
+<option value="">Select Payment Method</option>
+<option value="GCash">GCash</option>
+<option value="Credit Card">Credit Card</option>
+<option value="Cash on Delivery">Cash on Delivery</option>
+</select>
+
+<button onclick="confirmOrder()">Confirm Order</button>
+
+<div id="order-confirmation" class="order-confirm"></div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="loginDrawer" class="login-drawer">
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="loginUser()">Login</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
